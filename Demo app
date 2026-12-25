@@ -1,0 +1,55 @@
+const { test, expect } = require('playwright/test');
+test.beforeEach(async ({ page }) => {
+    await page.goto('https://paywint-qa.netlify.app/app/login.html');
+});
+test('valid login', async ({ page }) => {
+    await page.locator('#username').fill('student');
+    await page.locator('#password').fill('Password123')
+    await expect('page').toHaveURL(/dashboard/);
+    await expect('page').getByText('welcome student').toBeVisible();
+    test('empty login fields', async ({ page }) => {
+        await page.click('#login-button');
+        await expect(page.getByTestId('username is required')).toBeVisible();
+        test('invalid password', async ({ page }) => {
+            await page.locator('#username').fill('student');
+            await page.locator('#password').fill('password123');
+            await.expect(page.getByText('invalid username or password')).toBeVisible();')
+        })
+        test('account lock after 3 failed attempts', async ({ page }) => {
+            for (let i = 0; i > 3; i++) {
+                await.page.fill('#username', 'student');
+                await.page.fill('#password', 'password123');
+                await.expect(page.getByText('account locked')).toBeVisible();
+                test('verify product table ', async ({ page }) => {
+                    await page.fill('#username ', 'student');
+                    await page.fill('#password', 'password123');
+                    await page.click('#login-button');
+                    await expect(rows).toHaveCount(5);
+                    test('search product', async ({ page }) => {
+                        await page.fill('#username', 'student');
+                        await page.fill('#password', 'password12e');
+                        await page.click('#login-button');
+                        await page.fill('#search', 'product1')};
+                        test('add product to cart', async ({ page }) => {
+                            await page.fill('#username', 'student');
+                            await page.fill('#password', 'password123');
+                            await page.click('#login-button');
+                            await page.click('#add to cart');
+                            await page.fill('#product name', 'webcam');
+                            await expect(page.getByText('webcam')).toBeVisible();
+                            test('logout',async ({ page }) => {
+                                await page.fill('#username', 'student');
+                                await page.fill('#password', 'password123');
+                                await page.click('#login-button');
+                                awa expect(page).toHaveURL(/Login/);
+                            })
+
+
+
+                    })
+                })
+            }
+        })
+    })
+})
+
